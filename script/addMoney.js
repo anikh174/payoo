@@ -23,6 +23,7 @@ document.getElementById('add-money-btn').addEventListener('click', function(){
     if (pin == "1234"){
         alert(`Add money success from ${bankAccount} to ${new Date()}`);
         setBalance(newBalance);
+        addTransaction({ type: 'add-money', amount: Number(amount), meta: `${bankAccount} • ${accNo}` });
     }
     else{
         alert('Invalid pin');

@@ -21,6 +21,11 @@ document.getElementById("cashout-btn").addEventListener("click", function () {
   if (pin === "1234") {
     alert("Cashout successful");
     setBalance(newBalance);
+    addTransaction({
+      type: "cashout",
+      amount: Number(cashoutAmount),
+      meta: `Agent ${cashoutNumber}`,
+    });
   } else {
     alert("Invalid Pin");
     return;

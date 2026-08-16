@@ -22,12 +22,10 @@ function setBalance (value){
 
 //machine id > hide all > show id
 function showOnly(id){
-    const addmoney = document.getElementById('add-money');
-    const cashout = document.getElementById('cashout');
+    const sections = document.querySelectorAll('.service-section');
 
     //hidden all
-    addmoney.classList.add('hidden');
-    cashout.classList.add('hidden');
+    sections.forEach(section => section.classList.add('hidden'));
 
     //show select id
     const selected = document.getElementById(id);

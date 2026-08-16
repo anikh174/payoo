@@ -2,6 +2,12 @@
 
 A modern, mobile-first **Mobile Financial Services (MFS)** web app built with vanilla JavaScript, Tailwind CSS, and Font Awesome. It simulates a digital wallet with a premium fintech-style UI.
 
+## Live Demo
+
+<p align="center">
+  <a href="https://payoo-steel.vercel.app">https://payoo-steel.vercel.app</a>
+</p>
+
 ## Features
 
 - **Secure Login** — mobile number + 4-digit PIN, with a password visibility toggle

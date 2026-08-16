@@ -1,6 +1,6 @@
-document.getElementById("bonus-btn").addEventListener("click", function () {
+document.getElementById('bonus-btn').addEventListener('click', function () {
   //1- get the promo code
-  const code = getValueFormInput("bonus-code").trim().toUpperCase();
+  const code = getValueFormInput('bonus-code').trim().toUpperCase();
 
   //2- valid promo codes
   const bonusMap = {
@@ -11,13 +11,13 @@ document.getElementById("bonus-btn").addEventListener("click", function () {
 
   //3- invalid code
   if (!bonusMap[code]) {
-    alert("Invalid promo code");
+    showToast('Invalid promo code', 'error');
     return;
   }
 
   //4- valid code, add bonus to balance and record transaction
   const bonus = bonusMap[code];
   setBalance(getBalance() + bonus);
-  addTransaction({ type: "bonus", amount: bonus, meta: `Code ${code}` });
-  alert(`Bonus of $${bonus} claimed`);
+  addTransaction({ type: 'bonus', amount: bonus, meta: `Code ${code}` });
+  showToast(`$${bonus} bonus claimed`, 'success');
 });

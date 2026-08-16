@@ -1,45 +1,45 @@
-document.getElementById("pay-bill-btn").addEventListener("click", function () {
+document.getElementById('pay-bill-btn').addEventListener('click', function () {
   //1- get the biller
-  const biller = getValueFormInput("pay-bill-biller");
-  if (biller === "Select Biller") {
-    alert("Please select a biller");
+  const biller = getValueFormInput('pay-bill-biller');
+  if (biller === 'Select Biller') {
+    showToast('Please select a biller', 'error');
     return;
   }
 
   //2- get the bill account number
-  const billNumber = getValueFormInput("pay-bill-number");
+  const billNumber = getValueFormInput('pay-bill-number');
   if (billNumber.length !== 11) {
-    alert("Invalid bill account number");
+    showToast('Invalid bill account number', 'error');
     return;
   }
 
-  //3- get the amount, valid, convert to number
-  const amount = Number(getValueFormInput("pay-bill-amount"));
+  //3- get the amount
+  const amount = Number(getValueFormInput('pay-bill-amount'));
   if (amount <= 0) {
-    alert("Invalid Amount");
+    showToast('Enter a valid amount', 'error');
     return;
   }
 
-  //4- get the current balance and check sufficient funds
+  //4- get the pin verify
+  const pin = getValueFormInput('pay-bill-pin');
+  if (pin !== '1234') {
+    showToast('Invalid PIN', 'error');
+    return;
+  }
+
+  //5- get the current balance and check sufficient funds
   const currentBalance = getBalance();
   if (currentBalance - amount < 0) {
-    alert("Insufficient Balance");
+    showToast('Insufficient balance', 'error');
     return;
   }
 
-  //5- get the pin verify
-  const pin = getValueFormInput("pay-bill-pin");
-  if (pin !== "1234") {
-    alert("Invalid Pin");
-    return;
-  }
-
-  //6- true, set balance and record transaction
+  //6- set balance and record transaction
   setBalance(currentBalance - amount);
   addTransaction({
-    type: "pay-bill",
+    type: 'pay-bill',
     amount,
-    meta: `${biller} &bull; ${billNumber}`,
+    meta: `${biller} • ${billNumber}`,
   });
-  alert(`Bill paid to ${biller}`);
+  showToast(`$${amount} paid to ${biller}`, 'success');
 });

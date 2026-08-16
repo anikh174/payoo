@@ -1,17 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>payoo | login</title>
     <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon" />
 
-    <!-- tailwind and daisyui link -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/daisyui@5"
-      rel="stylesheet"
-      type="text/css"
-    />
+    <!-- tailwind link -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <!-- outfit font link -->
@@ -35,32 +30,222 @@
       * {
         font-family: "Outfit", sans-serif;
       }
+
+      .input-premium {
+        width: 100%;
+        padding: 0.85rem 1rem 0.85rem 2.75rem;
+        border-radius: 1rem;
+        background: rgba(241, 245, 249, 0.85);
+        border: 1px solid #e2e8f0;
+        color: #1e293b;
+        font-size: 0.875rem;
+        outline: none;
+        transition: all 0.2s ease;
+      }
+      .input-premium::placeholder {
+        color: #94a3b8;
+      }
+      .input-premium:focus {
+        background: #ffffff;
+        border-color: #10b981;
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+      }
+      .input-premium.pr {
+        padding-right: 3rem;
+      }
+
+      .gradient-btn {
+        width: 100%;
+        padding: 0.9rem;
+        border-radius: 1rem;
+        border: none;
+        background: linear-gradient(135deg, #10b981, #0d9488);
+        color: #ffffff;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.5);
+        transition: all 0.2s ease;
+      }
+      .gradient-btn:hover {
+        filter: brightness(1.08);
+        box-shadow: 0 14px 28px -8px rgba(16, 185, 129, 0.6);
+      }
+      .gradient-btn:active {
+        transform: scale(0.98);
+      }
+
+      .blob {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(3rem);
+        animation: floatBlob 8s ease-in-out infinite;
+      }
+      .blob-delay {
+        animation-delay: -4s;
+      }
+      @keyframes floatBlob {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(18px, -18px) scale(1.06);
+        }
+      }
+
+      .animate-fade-up {
+        animation: fadeUp 0.5s ease both;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      #toast-container {
+        position: fixed;
+        top: 1.25rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        width: calc(100% - 2rem);
+        max-width: 28rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        pointer-events: none;
+      }
+      .toast-item {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        width: 100%;
+        max-width: 26rem;
+        padding: 0.875rem 1.25rem;
+        border-radius: 1rem;
+        background: #0f172a;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 500;
+        box-shadow: 0 12px 32px -8px rgba(2, 6, 23, 0.35);
+        opacity: 0;
+        transform: translateY(-12px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+      .toast-item.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast-item .toast-icon {
+        font-size: 1.125rem;
+      }
+      .toast-item.success .toast-icon {
+        color: #34d399;
+      }
+      .toast-item.error .toast-icon {
+        color: #fb7185;
+      }
+      .toast-item.info .toast-icon {
+        color: #60a5fa;
+      }
     </style>
   </head>
-  <body class="min-h-screen max-w-md bg-base-200 mx-auto">
-    <div class="logo w-[200px] mx-auto pt-32">
-      <img src="./assets/Logo-full.png" alt="" />
-    </div>
+  <body class="min-h-screen max-w-md mx-auto">
+    <div
+      class="relative min-h-screen overflow-hidden flex flex-col items-center justify-center px-6 py-10 bg-gradient-to-br from-slate-50 via-slate-100 to-emerald-50"
+    >
+      <div
+        class="blob -top-24 -right-20 w-72 h-72 bg-emerald-300/30"
+      ></div>
+      <div
+        class="blob blob-delay -bottom-28 -left-20 w-80 h-80 bg-teal-300/30"
+      ></div>
 
-    <div class="form pt-10">
-      <div class="card bg-base-100 w-full max-w-sm shrink-0 shadow mx-auto rounded-2xl">
-        <div class="card-body">
-          <fieldset class="fieldset">
-            <label class="label text-neutral font-bold">Mobile Number</label>
-            <input id="input-number" maxlength="11" minlength="11" type="text" class="input rounded-full bg-base-200" placeholder="Enter your number" value="01518953763"/>
-
-            <br>
-
-            <label class="label text-neutral font-bold">4 Digit Pin</label>
-            <input id="input-pin" maxlength="4" minlength="4" type="password" class="input rounded-full bg-base-200" placeholder="Enter 4 Digit Pin" />
-          
-            <button id="login-btn" class="btn btn-primary mt-4 rounded-full">Login</button>
-          </fieldset>
+      <div class="relative w-full max-w-sm">
+        <div class="flex justify-center mb-8">
+          <img src="./assets/Logo-full.png" alt="Payoo" class="w-44" />
         </div>
+
+        <div
+          class="bg-white/85 backdrop-blur-xl border border-white rounded-3xl shadow-2xl shadow-emerald-900/10 p-7 animate-fade-up"
+        >
+          <h1 class="text-2xl font-bold text-slate-900">Welcome back</h1>
+          <p class="text-sm text-slate-500 mt-1">Sign in to your Payoo account</p>
+
+          <div class="mt-6 space-y-5">
+            <div>
+              <label
+                for="input-number"
+                class="text-sm font-medium text-slate-700 block mb-1.5"
+                >Mobile Number</label
+              >
+              <div class="relative">
+                <i
+                  class="fa-solid fa-mobile-screen absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                ></i>
+                <input
+                  id="input-number"
+                  maxlength="11"
+                  minlength="11"
+                  type="tel"
+                  class="input-premium"
+                  placeholder="01XXXXXXXXX"
+                  value="01518953763"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="input-pin"
+                class="text-sm font-medium text-slate-700 block mb-1.5"
+                >4 Digit Pin</label
+              >
+              <div class="relative">
+                <i
+                  class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                ></i>
+                <input
+                  id="input-pin"
+                  maxlength="4"
+                  minlength="4"
+                  type="password"
+                  class="input-premium pr"
+                  placeholder="Enter 4 Digit Pin"
+                />
+                <button
+                  type="button"
+                  class="toggle-pin absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition"
+                  data-target="input-pin"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button id="login-btn" class="gradient-btn">Sign In</button>
+          </div>
+        </div>
+
+        <p
+          class="flex items-center justify-center gap-2 text-xs text-slate-400 mt-7"
+        >
+          <i class="fa-solid fa-shield-halved text-emerald-500"></i>
+          Your account is protected with 256-bit encryption
+        </p>
       </div>
     </div>
 
     <!-- script link -->
-     <script src="./script/login.js"></script>
+    <script src="./script/machine.js"></script>
+    <script src="./script/login.js"></script>
   </body>
 </html>
